@@ -1,3 +1,7 @@
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1f47840f-0467-4165-8081-8092eea71edd" width="250" height="250" style="border-radius: 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);" alt="Encounter 图标" />
+
 # Encounter - 遇见 (高级液态玻璃质感 AI 聊天陪伴安卓 App)
 
 Encounter 是一款基于 Android WebView 构建的高颜值、高性能 AI 情感陪伴与社交辅导聊天 App。它不仅拥有极致的流体环境光与液态玻璃（Glassmorphism）视觉设计，还针对真机体验进行了全面深度的优化（支持 120Hz 高帧率、原生物理振动反馈、沉浸式状态栏）。
