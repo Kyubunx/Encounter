@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Encounter</title>
+  <!-- PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Encounter">
+  <link rel="apple-touch-icon" href="avatar.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d0c16">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mood-calm">
+  <!-- Glow Elements for background ambiance -->
+  <div class="ambient-glow" id="ambient-glow-1"></div>
+  <div class="ambient-glow" id="ambient-glow-2"></div>
+  <div class="ambient-glow" id="ambient-glow-3"></div>
+
+  <div class="app-container">
+    
+    <!-- ================= MAIN TABS VIEW ================= -->
+    <div class="main-tabs-view active" id="main-tabs-view">
+      <!-- App Custom Background layers for immersive & flicker-free blur -->
+      <div class="app-custom-bg-clear"></div>
+      <div class="app-custom-bg-blur"></div>
+
+      <!-- Main Tabs Header -->
+      <header class="tab-header">
+        <h1 class="tab-title" id="tab-title-text">聊天</h1>
+      </header>
+
+      <!-- Tab Content Area -->
+      <div class="tab-content-wrapper">
+        
+        <!-- Tab 1: Chat List -->
+        <div class="tab-panel active" id="panel-chat">
+
+          <div class="chat-list" id="chat-list">
+            <!-- Default Chat Item -->
+            <div class="chat-item" id="chat-item-dianzi_junshi">
+              <div class="chat-item-avatar">
+                <img src="putao.jpg" alt="葡萄成熟时">
+                <span class="chat-item-status online"></span>
+              </div>
+              <div class="chat-item-info">
+                <span class="chat-item-name">葡萄成熟时</span>
+                <span class="chat-item-message" id="chat-list-last-msg">你好！我是“葡萄成熟时”，你的恋爱聊天军师。</span>
+              </div>
+              <span class="chat-item-time" id="chat-list-time">刚刚</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Contacts -->
+        <div class="tab-panel" id="panel-contacts">
+          <div class="contact-section">
+            <div class="contact-list-header">新的朋友</div>
+            <div class="contact-item-static" id="btn-new-contacts-launcher" style="cursor: pointer;">
+              <div class="static-avatar new-friend-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15,14C12.33,14 7,15.33 7,18V20H23V18C23,15.33 17.67,14 15,14M6,10V7H4V10H1V12H4V15H6V12H9V10M15,12A4,4 0 1,0 11,8A4,4 0 0,0 15,12Z"/></svg>
+              </div>
+              <span class="contact-static-name">新的朋友</span>
+            </div>
+            <div class="contact-item-static">
+              <div class="static-avatar group-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12,5.5A2.5,2.5 0 0,1 14.5,8A2.5,2.5 0 0,1 12,10.5A2.5,2.5 0 0,1 9.5,8A2.5,2.5 0 0,1 12,5.5M5,8A2,2 0 0,1 7,10A2,2 0 0,1 5,12A2,2 0 0,1 3,10A2,2 0 0,1 5,8M19,8A2,2 0 0,1 21,10A2,2 0 0,1 19,12A2,2 0 0,1 17,10A2,2 0 0,1 19,8M12,12C14.76,12 20,13.38 20,16.1V18H4V16.1C4,13.38 9.24,12 12,12M5,13.5C6.9,13.5 10.15,14.36 10.8,15H3.2C3.85,14.36 7.1,13.5 5,13.5M19,13.5C16.9,13.5 13.65,14.36 13,15H20.8C20.15,14.36 16.9,13.5 19,13.5Z"/></svg>
+              </div>
+              <span class="contact-static-name">群聊</span>
+            </div>
+          </div>
+
+          <div class="contact-section">
+            <div class="contact-list-header">联系人</div>
+            <div id="contact-list-container">
+              <!-- Default Contact card -->
+              <div class="contact-item" id="contact-item-dianzi_junshi-2">
+                <div class="contact-avatar">
+                  <img src="putao.jpg" alt="葡萄成熟时">
+                </div>
+                <div class="contact-info">
+                  <span class="contact-name">葡萄成熟时</span>
+                  <span class="contact-desc">恋爱聊天军师。帮用户读懂对话、判断有没有戏、说出更像本人会说的话，明显没戏时拉住用户。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Settings -->
+        <div class="tab-panel" id="panel-settings">
+          <div class="settings-content-scroll" style="flex: 1; overflow-y: auto;">
+            <div class="settings-container-panel">
+              <h3 class="settings-section-title">系统与接口设置</h3>
+              <div class="settings-card">
+                <!-- API URL -->
+                <div class="form-group">
+                  <label class="form-label" for="setting-base-url">API 接口地址 (Base URL)</label>
+                  <input class="form-input" type="url" id="setting-base-url" placeholder="https://api.deepseek.com">
+                  <p class="form-help">留空则默认使用官方 DeepSeek 接口</p>
+                </div>
+
+                <!-- API Key -->
+                <div class="form-group">
+                  <label class="form-label" for="setting-api-key">API 密钥 (API Key)</label>
+                  <input class="form-input" type="password" id="setting-api-key" placeholder="输入 API 密钥...">
+                </div>
+
+                <!-- Model Name -->
+                <div class="form-group">
+                  <label class="form-label" for="setting-model">模型名称 (Model)</label>
+                  <input class="form-input" type="text" id="setting-model" placeholder="deepseek-chat">
+                </div>
+              </div>
+
+              <h3 class="settings-section-title">对话显示设置</h3>
+              <div class="settings-card">
+                <div class="switch-group">
+                  <div class="switch-info">
+                    <span class="switch-title">显示内心独白</span>
+                    <span class="switch-desc">在对话气泡上方显示角色的心理活动</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-show-thought" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <hr class="form-divider">
+
+                <div class="switch-group">
+                  <div class="switch-info">
+                    <span class="switch-title">显示神态细节</span>
+                    <span class="switch-desc">显示角色的神态与动作描写</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-show-expression" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <h3 class="settings-section-title">主题外观</h3>
+              <div class="settings-card">
+                <div class="switch-group" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                  <div class="switch-info">
+                    <span class="switch-title">深色模式</span>
+                    <span class="switch-desc">设置系统外观样式</span>
+                  </div>
+                  <div class="theme-selector-group" id="theme-selector-group">
+                    <button class="theme-btn" data-theme="light">浅色</button>
+                    <button class="theme-btn active" data-theme="dark">深色</button>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="settings-section-title">背景设置</h3>
+              <div class="settings-card">
+                <!-- App Custom Background Row -->
+                <div class="profile-row" id="row-app-bg" style="cursor: pointer;">
+                  <span class="profile-row-label">全局背景图</span>
+                  <div class="profile-row-value">
+                    <span class="settings-value-desc" id="app-bg-status" style="font-size: 13.5px; color: var(--text-muted); margin-right: 4px;">默认</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" class="arrow-icon" style="color: var(--text-dim);">
+                      <path fill="currentColor" d="M8.59,16.59L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.59Z"/>
+                    </svg>
+                  </div>
+                  <input type="file" id="app-bg-file-input" accept="image/*" style="display: none;">
+                </div>
+
+                <div class="form-group" style="padding: 6px 4px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label class="form-label" style="font-size: 13.5px; font-weight: 500; margin: 0;" for="setting-app-blur">全局背景模糊度</label>
+                    <span id="app-blur-value" style="font-size: 12px; color: var(--mood-color); font-weight: 600;">24px</span>
+                  </div>
+                  <input type="range" id="setting-app-blur" min="0" max="60" value="24" style="width: 100%; accent-color: var(--mood-color); cursor: pointer; background: var(--bg-input); height: 6px; border-radius: 3px; -webkit-appearance: none; outline: none;">
+                </div>
+
+                <hr class="form-divider">
+
+                <!-- Chat Custom Background Row -->
+                <div class="profile-row" id="row-chat-bg" style="cursor: pointer;">
+                  <span class="profile-row-label">聊天背景图</span>
+                  <div class="profile-row-value">
+                    <span class="settings-value-desc" id="chat-bg-status" style="font-size: 13.5px; color: var(--text-muted); margin-right: 4px;">默认</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" class="arrow-icon" style="color: var(--text-dim);">
+                      <path fill="currentColor" d="M8.59,16.59L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.59Z"/>
+                    </svg>
+                  </div>
+                  <input type="file" id="chat-bg-file-input" accept="image/*" style="display: none;">
+                </div>
+
+                <div class="form-group" style="padding: 6px 4px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label class="form-label" style="font-size: 13.5px; font-weight: 500; margin: 0;" for="setting-chat-blur">聊天背景模糊度</label>
+                    <span id="chat-blur-value" style="font-size: 12px; color: var(--mood-color); font-weight: 600;">0px</span>
+                  </div>
+                  <input type="range" id="setting-chat-blur" min="0" max="40" value="0" style="width: 100%; accent-color: var(--mood-color); cursor: pointer; background: var(--bg-input); height: 6px; border-radius: 3px; -webkit-appearance: none; outline: none;">
+                </div>
+
+                <!-- Restore Default Backgrounds button -->
+                <div class="bg-actions-row" id="bg-actions-row" style="display: none; padding: 10px 16px 2px 16px; justify-content: flex-end;">
+                  <button type="button" class="btn-text" id="btn-clear-bgs" style="background: none; border: none; color: var(--mood-color); font-size: 13.5px; font-weight: 600; cursor: pointer; padding: 4px 8px; outline: none;">还原默认背景</button>
+                </div>
+              </div>
+
+              <h3 class="settings-section-title">我的技能组件 (Skills)</h3>
+              <div class="settings-card" id="settings-skills-list">
+                
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn btn-secondary" id="btn-reset-api">恢复默认设置</button>
+                <button class="btn btn-danger" id="btn-clear-chat">清空聊天记录</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Profile / Me -->
+        <div class="tab-panel" id="panel-me">
+          <div class="profile-content-scroll" style="flex: 1; overflow-y: auto;">
+            <div class="settings-card">
+              <!-- Avatar Selection row -->
+              <div class="profile-row" id="profile-row-avatar" style="cursor: pointer;">
+                <span class="profile-row-label">头像</span>
+                <div class="profile-row-value">
+                  <div class="profile-avatar-preview" id="profile-avatar-preview-container">
+                    <svg viewBox="0 0 24 24" width="28" height="28" class="me-avatar-svg"><path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+                  </div>
+                  <svg viewBox="0 0 24 24" width="16" height="16" class="arrow-icon">
+                    <path fill="currentColor" d="M8.59,16.59L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.59Z"/>
+                  </svg>
+                </div>
+                <input type="file" id="user-avatar-file-input" accept="image/*" style="display: none;">
+              </div>
+              
+              <hr class="form-divider">
+              
+              <!-- Name Row -->
+              <div class="profile-row">
+                <span class="profile-row-label">名字</span>
+                <input class="profile-row-input" type="text" id="profile-name-input" value="kyousuke" placeholder="设置你的名字">
+              </div>
+              
+              <hr class="form-divider">
+              
+              <!-- ID Row -->
+              <div class="profile-row">
+                <span class="profile-row-label">ID</span>
+                <input class="profile-row-input" type="text" id="profile-id-input" value="Kyousuke_09" placeholder="设置你的ID">
+              </div>
+            </div>
+            
+            <div style="padding: 0 8px; margin-top: 24px;">
+              <button class="btn btn-primary" id="btn-save-profile" style="background: var(--mood-color); color: #fff; width: 100%; font-weight: 600;">保存</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation Tab Bar -->
+      <nav class="app-tab-bar">
+        <!-- iOS 27 Liquid Glass elements -->
+        <div class="tab-indicator" id="tab-indicator">
+          <div class="tab-indicator-jelly"></div>
+        </div>
+        <button class="tab-btn active" data-tab="chat" aria-label="聊天">
+          <div class="tab-icon" style="position: relative;">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H5.17L4,17.17V4H20V16Z"/>
+            </svg>
+            <div class="tab-unread-dot" id="chat-tab-unread-dot" style="display: none; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #ff453a; border: 1.5px solid var(--bg-header-footer); box-shadow: 0 0 6px rgba(255, 69, 58, 0.4); z-index: 10;"></div>
+          </div>
+          <span class="tab-label">聊天</span>
+        </button>
+        <button class="tab-btn" data-tab="contacts" aria-label="联系人">
+          <div class="tab-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.67 19.33,13.75 16,13M8,13C4.67,13 1,13.92 1,15.75V19H15V15.75C15,13.92 11.33,13 8,13M8,11A4,4 0 1,0 4,7A4,4 0 0,0 8,11M16,11A3,3 0 1,0 13,8A3,3 0 0,0 16,11M8,14.75C10.2,14.75 13.1,15.65 13.1,16.5V17.1H2.9V16.5C2.9,15.65 5.8,14.75 8,14.75Z"/>
+            </svg>
+          </div>
+          <span class="tab-label">联系人</span>
+        </button>
+        <button class="tab-btn" data-tab="settings" aria-label="设置">
+          <div class="tab-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.47,5.34 14.86,5.08L14.48,2.42C14.44,2.18 14.24,2 14,2H10C9.76,2 9.56,2.18 9.52,2.42L9.14,5.08C8.53,5.34 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.95C7.96,18.34 8.53,18.66 9.14,18.92L9.52,21.58C9.56,21.82 9.76,22 10,22H14C14.24,22 14.44,21.82 14.48,21.58L14.86,18.92C15.47,18.66 16.04,18.34 16.56,17.95L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+            </svg>
+          </div>
+          <span class="tab-label">设置</span>
+        </button>
+        <button class="tab-btn" data-tab="me" aria-label="个人资料">
+          <div class="tab-icon" id="tab-me-avatar-container">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+            </svg>
+          </div>
+          <span class="tab-label">个人资料</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ================= CHAT SESSION VIEW ================= -->
+    <div class="chat-session-view" id="chat-session-view">
+      <!-- Chat Custom Background layers for flicker-free blur -->
+      <div class="chat-custom-bg-clear"></div>
+      <div class="chat-custom-bg-blur"></div>
+
+      <!-- Chat Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="icon-btn back-btn" id="btn-back" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+            </svg>
+          </button>
+          <div class="avatar-container">
+            <img src="putao.jpg" alt="头像" class="avatar-image" id="character-avatar">
+            <span class="status-dot online"></span>
+          </div>
+          <div class="character-info">
+            <h1 class="character-name" id="character-name">葡萄成熟时</h1>
+            <div class="character-status-row">
+              <span class="status-text">在线</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+        </div>
+      </header>
+
+      <!-- Chat Messages Screen -->
+      <main class="chat-viewport" id="chat-viewport">
+        <div class="chat-messages" id="chat-messages">
+          <!-- Welcome Message -->
+          <div class="message-group ai" data-message-id="welcome">
+            <div class="message-bubble-container">
+              <div class="reply-bubble">
+                你好！我是“葡萄成熟时”，你的恋爱聊天军师。不管是不知道对方某句话该怎么回，还是想分析对方对你有没有意思，随时把聊天记录片段发给我。我会站在冷静客观的第三方角度，为你诊断并起草高情商回复，并且防范你沦为舔狗！
+              </div>
+            </div>
+            <span class="message-time">刚刚</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- Chat Input Area -->
+      <footer class="app-footer">
+        <div class="input-container">
+          <textarea 
+            class="message-input" 
+            id="message-input" 
+            placeholder="发送消息..." 
+            rows="1" 
+            maxlength="1000"
+          ></textarea>
+
+          <button class="send-btn" id="btn-send" aria-label="发送">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="currentColor" d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+
+
+    <!-- Custom Dialog Modal -->
+    <div class="custom-dialog-overlay" id="custom-dialog-overlay">
+      <div class="custom-dialog-card">
+        <h4 class="custom-dialog-title" id="custom-dialog-title">确认提示</h4>
+        <p class="custom-dialog-message" id="custom-dialog-message">确定要执行此操作吗？</p>
+        <div class="custom-dialog-buttons">
+          <button class="custom-dialog-btn btn-cancel" id="custom-dialog-btn-cancel">取消</button>
+          <button class="custom-dialog-btn btn-confirm" id="custom-dialog-btn-confirm">确定</button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Character Homepage View -->
+    <div class="settings-detail-view" id="character-homepage-view">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="icon-btn back-btn" id="btn-character-home-back" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+            </svg>
+          </button>
+          <div class="character-info">
+            <h1 class="character-name">详细资料</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="profile-content-scroll" style="flex: 1; overflow-y: auto;">
+        <!-- Top Info Card -->
+        <div class="me-profile-card" style="background: var(--bg-settings-card); border-bottom: 1px solid var(--border-glass);">
+          <div class="me-avatar" id="character-home-avatar" style="width: 56px; height: 56px; border-radius: 10px; overflow: hidden;">
+            <svg viewBox="0 0 24 24" width="36" height="36" class="me-avatar-svg"><path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+          </div>
+          <div class="me-info">
+            <span class="me-name" id="character-home-name" style="font-size: 17px; font-weight: 600;">葡萄成熟时</span>
+            <span class="me-id" id="character-home-id" style="font-size: 12px; color: var(--text-dim);">年龄: 30</span>
+          </div>
+        </div>
+
+        <!-- Menu List -->
+        <div class="me-menu-list" style="margin-top: 12px;">
+          <!-- Info Settings -->
+          <div class="me-menu-item" id="menu-character-info-settings">
+            <div class="me-menu-item-left">
+              <svg viewBox="0 0 24 24" width="20" height="20" class="menu-icon">
+                <path fill="currentColor" d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.47,5.34 14.86,5.08L14.48,2.42C14.44,2.18 14.24,2 14,2H10C9.76,2 9.56,2.18 9.52,2.42L9.14,5.08C8.53,5.34 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.95C7.96,18.34 8.53,18.66 9.14,18.92L9.52,21.58C9.56,21.82 9.76,22 10,22H14C14.24,22 14.44,21.82 14.48,21.58L14.86,18.92C15.47,18.66 16.04,18.34 16.56,17.95L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+              </svg>
+              <span>信息设置</span>
+            </div>
+            <svg viewBox="0 0 24 24" width="16" height="16" class="arrow-icon">
+              <path fill="currentColor" d="M8.59,16.59L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.59Z"/>
+            </svg>
+          </div>
+          <!-- Current Mood (Read-only) -->
+          <div class="me-menu-item" style="cursor: default;">
+            <div class="me-menu-item-left">
+              <svg viewBox="0 0 24 24" width="20" height="20" class="menu-icon">
+                <path fill="currentColor" d="M12,2A10,10 0 1,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 1,1 20,12A8,8 0 0,1 12,20M12,11A1.5,1.5 0 1,0 10.5,9.5A1.5,1.5 0 0,0 12,11M16.5,11A1.5,1.5 0 1,0 15,9.5A1.5,1.5 0 0,0 16.5,11M12,18A6,6 0 0,0 17,15H7A6,6 0 0,0 12,18Z"/>
+              </svg>
+              <span>现在心情</span>
+            </div>
+            <span class="mood-badge" id="character-home-mood-badge">温和</span>
+          </div>
+
+
+        </div>
+
+        <!-- Delete Button Container -->
+        <div class="action-buttons" style="padding: 0 16px; margin-top: 24px; margin-bottom: 24px;" id="character-home-delete-container">
+          <button class="btn btn-danger" id="btn-delete-character" style="width: 100%; font-weight: 600; background: #ef4444; color: #ffffff;">删除联系人</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Character Info Settings View -->
+    <div class="settings-detail-view" id="character-info-settings-view">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="icon-btn back-btn" id="btn-character-info-back" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+            </svg>
+          </button>
+          <div class="character-info">
+            <h1 class="character-name">信息设置</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="profile-content-scroll" style="flex: 1; overflow-y: auto; padding: 16px;">
+        <div class="settings-card">
+          <!-- Avatar Replacement Row -->
+          <div class="profile-row" id="character-row-avatar" style="cursor: pointer;">
+            <span class="profile-row-label">头像</span>
+            <div class="profile-row-value">
+              <div class="profile-avatar-preview" id="character-avatar-preview-container">
+                <svg viewBox="0 0 24 24" width="28" height="28" class="me-avatar-svg"><path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+              </div>
+              <svg viewBox="0 0 24 24" width="16" height="16" class="arrow-icon">
+                <path fill="currentColor" d="M8.59,16.59L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.59Z"/>
+              </svg>
+            </div>
+            <input type="file" id="character-avatar-file-input" accept="image/*" style="display: none;">
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Remark Row -->
+          <div class="profile-row">
+            <span class="profile-row-label">备注名</span>
+            <input class="profile-row-input" type="text" id="character-remark-input" placeholder="设置备注名">
+          </div>
+          
+          <hr class="form-divider">
+          
+          <!-- Age Row -->
+          <div class="profile-row">
+            <span class="profile-row-label">年龄</span>
+            <input class="profile-row-input" type="number" id="character-age-input" placeholder="设置年龄">
+          </div>
+          
+          <hr class="form-divider">
+
+          <!-- Gender Row -->
+          <div class="profile-row">
+            <span class="profile-row-label">性别</span>
+            <div class="gender-selector-group" id="character-gender-selector">
+              <button type="button" class="gender-btn active" data-gender="女">女</button>
+              <button type="button" class="gender-btn" data-gender="男">男</button>
+            </div>
+          </div>
+          
+          <hr class="form-divider">
+          
+          <!-- Details Row -->
+          <div class="form-group" style="padding: 6px 4px 0 4px;">
+            <label class="form-label" style="font-size: 14px; font-weight: 500; margin-bottom: 6px; display: block;" for="character-details-input">详细设置</label>
+            <textarea class="form-input" id="character-details-input" placeholder="输入角色的详细特征或描述" rows="3" style="width: 100%; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border-input); padding: 8px; color: var(--text-main); font-family: inherit; font-size: 13.5px; resize: none; outline: none;"></textarea>
+          </div>
+        </div>
+        
+        <div style="padding: 0 8px; margin-top: 24px;">
+          <button class="btn btn-primary" id="btn-save-character-info" style="background: var(--mood-color); color: #fff; width: 100%; font-weight: 600;">保存</button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Create Contact View -->
+    <div class="settings-detail-view" id="create-contact-view">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="icon-btn back-btn" id="btn-create-contact-back" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+            </svg>
+          </button>
+          <div class="character-info">
+            <h1 class="character-name">新建联系人</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="profile-content-scroll" style="flex: 1; overflow-y: auto; padding: 16px;">
+        <button type="button" class="btn btn-secondary" id="btn-import-ai-persona" style="margin-bottom: 12px; font-weight: 600; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border-color: rgba(var(--mood-color-rgb), 0.3);">💡 导入聊天记录 AI 一键生成人设</button>
+        <button type="button" class="btn btn-secondary" id="btn-show-persona-templates" style="margin-bottom: 12px; font-weight: 600; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border-color: rgba(var(--mood-color-rgb), 0.3);">✨ 选择经典人设模版 (Awesome Persona)</button>
+        
+        <div class="settings-card">
+          <!-- Avatar Upload Row -->
+          <div class="profile-row" id="create-contact-row-avatar" style="cursor: pointer;">
+            <span class="profile-row-label">头像</span>
+            <div class="profile-row-value">
+              <div class="profile-avatar-preview" id="create-contact-avatar-preview">
+                <svg viewBox="0 0 24 24" width="28" height="28" class="me-avatar-svg"><path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/></svg>
+              </div>
+              <svg viewBox="0 0 24 24" width="16" height="16" class="arrow-icon">
+                <path fill="currentColor" d="M8.59,16.59L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.59Z"/>
+              </svg>
+            </div>
+            <input type="file" id="create-contact-file-input" accept="image/*" style="display: none;">
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Name Row -->
+          <div class="profile-row">
+            <span class="profile-row-label">名称 (必填)</span>
+            <input class="profile-row-input" type="text" id="create-contact-name-input" placeholder="输入联系人名称">
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Age Row -->
+          <div class="profile-row">
+            <span class="profile-row-label">年龄 (必填)</span>
+            <input class="profile-row-input" type="number" id="create-contact-age-input" placeholder="输入年龄">
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Gender Row -->
+          <div class="profile-row">
+            <span class="profile-row-label">性别 (必填)</span>
+            <div class="gender-selector-group" id="create-contact-gender-selector">
+              <button type="button" class="gender-btn active" data-gender="女">女</button>
+              <button type="button" class="gender-btn" data-gender="男">男</button>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Role Row -->
+          <div class="form-group" style="padding: 6px 4px 0 4px;">
+            <label class="form-label" style="font-size: 14px; font-weight: 500; margin-bottom: 6px; display: block;" for="create-contact-role-input">扮演角色 (选填)</label>
+            <textarea class="form-input" id="create-contact-role-input" placeholder="输入大模型扮演的角色设定" rows="2" style="width: 100%; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border-input); padding: 8px; color: var(--text-main); font-family: inherit; font-size: 13.5px; resize: none; outline: none;"></textarea>
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Details Row -->
+          <div class="form-group" style="padding: 6px 4px 0 4px;">
+            <label class="form-label" style="font-size: 14px; font-weight: 500; margin-bottom: 6px; display: block;" for="create-contact-details-input">详细信息 (选填)</label>
+            <textarea class="form-input" id="create-contact-details-input" placeholder="输入详细背景描述" rows="3" style="width: 100%; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border-input); padding: 8px; color: var(--text-main); font-family: inherit; font-size: 13.5px; resize: none; outline: none;"></textarea>
+          </div>
+        </div>
+
+        <div style="padding: 0 8px; margin-top: 24px;">
+          <button class="btn btn-primary" id="btn-save-new-contact" style="background: var(--mood-color); color: #fff; width: 100%; font-weight: 600;">保存联系人</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Import Persona Modal -->
+    <div class="ai-import-overlay" id="ai-import-overlay">
+      <div class="ai-import-card">
+        <h4 class="ai-import-title">AI 导入生成人设</h4>
+        
+        <div class="form-group">
+          <label class="form-label" for="ai-import-name-input">角色姓名 (必填)</label>
+          <input class="form-input" type="text" id="ai-import-name-input" placeholder="输入角色的名字/代号，如：小美">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="ai-import-chats-input">聊天记录/素材 (粘贴微信/QQ对话片段，限2万字)</label>
+          <textarea class="form-input" id="ai-import-chats-input" placeholder="粘贴聊天记录或生活习惯描述..." rows="8" style="resize: none; outline: none; font-size: 13px;"></textarea>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div class="ai-import-progress-container" id="ai-import-progress-container">
+          <div class="ai-import-progress-bar">
+            <div class="ai-import-progress-fill" id="ai-import-progress-fill"></div>
+          </div>
+          <span class="ai-import-progress-text" id="ai-import-progress-text">正在准备...</span>
+        </div>
+        
+        <div class="custom-dialog-buttons" style="margin-top: 8px;">
+          <button class="custom-dialog-btn btn-cancel" id="btn-ai-import-cancel">取消</button>
+          <button class="custom-dialog-btn btn-confirm" id="btn-ai-import-confirm">开始分析</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Awesome Persona Templates Modal -->
+    <div class="persona-templates-overlay" id="persona-templates-overlay">
+      <div class="persona-templates-card">
+        <h4 class="persona-templates-title">选择经典人设模版</h4>
+        
+        <div class="persona-templates-list" id="persona-templates-list">
+          <!-- Templates will be rendered dynamically here -->
+        </div>
+        
+        <div class="custom-dialog-buttons" style="margin-top: 8px;">
+          <button class="custom-dialog-btn btn-cancel" id="btn-persona-templates-cancel" style="width: 100%;">取消</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Script Loading -->
+  <script src="app.js"></script>
+</body>
+</html>

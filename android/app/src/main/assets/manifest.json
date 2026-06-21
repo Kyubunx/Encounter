@@ -1,0 +1,18 @@
+{
+  "short_name": "Encounter",
+  "name": "AI聊天：Encounter",
+  "description": "与拥有喜怒哀乐丰富情感的AI角色进行沉浸式对话",
+  "icons": [
+    {
+      "src": "avatar.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0d0c16",
+  "display": "standalone",
+  "orientation": "portrait"
+}
